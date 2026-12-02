@@ -1,7 +1,7 @@
-// 11/17 수업 피드백: 자리 돌리기 · 관전 아이 랜덤 응원단 · 뛴 판 수
+// 11/17 수업 피드백: 자리 돌리기 · 뛴 판 수
 import { describe, it, expect } from 'vitest';
 import { createMatch, step, FIELD, CX, CY, KICKOFF_FREEZE, GOAL_PAUSE, TICK } from '../public/js/game.js';
-import { createRoster, join, randomTeams, markPlayed, assignCheer, cheerFor, CHEERS } from '../src/room.js';
+import { createRoster, join, randomTeams, markPlayed } from '../src/room.js';
 
 function seeded(seed = 1) {
   return () => {
@@ -88,45 +88,6 @@ describe('자리 돌리기', () => {
       expect(Number.isFinite(p.x)).toBe(true);
       expect(Number.isFinite(p.y)).toBe(true);
     }
-  });
-});
-
-describe('관전 아이 랜덤 응원단', () => {
-  it('반씩 나누고 (홀수면 한 명 차이), 모두 빨강·파랑 중 하나', () => {
-    for (let n = 0; n <= 13; n++) {
-      const names = Array.from({ length: n }, (_, i) => '아이' + i);
-      const c = assignCheer(names, seeded(n + 3));
-      expect(c.size).toBe(n);
-      const red = [...c.values()].filter((t) => t === 'red').length;
-      const blue = [...c.values()].filter((t) => t === 'blue').length;
-      expect(red + blue).toBe(n);
-      expect(Math.abs(red - blue)).toBeLessThanOrEqual(1);
-    }
-  });
-
-  it('누가 어느 쪽인지는 판마다 섞인다', () => {
-    const names = Array.from({ length: 10 }, (_, i) => '아이' + i);
-    const rnd = seeded(7);
-    const a = [...assignCheer(names, rnd)].join();
-    let differs = false;
-    for (let i = 0; i < 5; i++) if ([...assignCheer(names, rnd)].join() !== a) differs = true;
-    expect(differs).toBe(true);
-  });
-
-  it('경기 중에 들어온 아이는 사람이 적은 쪽으로', () => {
-    const c = new Map([
-      ['a', 'red'],
-      ['b', 'red'],
-      ['c', 'blue'],
-    ]);
-    expect(cheerFor(c)).toBe('blue');
-    c.set('d', 'blue');
-    expect(['red', 'blue']).toContain(cheerFor(c));
-    expect(['red', 'blue']).toContain(cheerFor(new Map()));
-  });
-
-  it('응원 문구가 있다', () => {
-    expect(CHEERS.length).toBeGreaterThan(3);
   });
 });
 

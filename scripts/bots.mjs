@@ -40,7 +40,7 @@ await wait(400);
 console.log('같은 이름 →', last(dup, 'error')?.msg);
 console.log('대기실 인원', last(teacher, 'lobby').kids.length);
 
-teacher.send(JSON.stringify({ t: 'random', max: 12 }));
+teacher.send(JSON.stringify({ t: 'random', max: 14 }));
 await wait(300);
 const lob = last(teacher, 'lobby').kids;
 console.log('빨강', lob.filter((k) => k.team === 'red').length, '파랑', lob.filter((k) => k.team === 'blue').length, '관전', lob.filter((k) => !k.team).length);
@@ -101,7 +101,7 @@ console.log('다음 판 → 대기실:', !!last(kids[5], 'lobbyView'));
 const afterNext = last(teacher, 'lobby').kids;
 console.log('다음 판 → 모두 관전:', afterNext.every((k) => !k.team), '· 방금 뛴 표시', afterNext.filter((k) => k.last).length, '명');
 const benchedBefore = lob.filter((k) => !k.team).map((k) => k.name);
-teacher.send(JSON.stringify({ t: 'random', max: 12 }));
+teacher.send(JSON.stringify({ t: 'random', max: 14 }));
 await wait(300);
 const nowPlaying = last(teacher, 'lobby').kids.filter((k) => k.team).map((k) => k.name);
 console.log('지난 판 관전했던 아이가 이번 판에 들어감:', benchedBefore.every((n) => nowPlaying.includes(n)));

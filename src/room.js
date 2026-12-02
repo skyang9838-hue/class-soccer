@@ -1,6 +1,6 @@
 // 방 안의 아이들·팀 짜기 — 서버와 떨어진 순수 코드
 
-export const MAX_ON_FIELD = 12;
+export const MAX_ON_FIELD = 14;
 export const NAME_MAX = 8;
 
 export function cleanName(raw) {
@@ -107,27 +107,3 @@ export function markPlayed(roster) {
     k.played = (k.played || 0) + 1; // 방을 연 뒤 뛴 판 수
   }
 }
-
-// 관전하는 아이들을 빨강·파랑 응원단으로 랜덤하게 반씩 나눈다. 돌려주는 값: Map(이름 → 'red'|'blue')
-export function assignCheer(names, rnd = Math.random) {
-  const out = new Map();
-  const mixed = names
-    .map((n) => ({ n, r: rnd() }))
-    .sort((a, b) => a.r - b.r)
-    .map((x) => x.n);
-  const first = rnd() < 0.5 ? 'red' : 'blue'; // 홀수일 때 한 명 더 가는 쪽도 랜덤
-  const second = first === 'red' ? 'blue' : 'red';
-  mixed.forEach((n, i) => out.set(n, i % 2 === 0 ? first : second));
-  return out;
-}
-
-// 경기 중에 들어온 관전 아이: 사람이 적은 응원단으로 (같으면 랜덤)
-export function cheerFor(cheer, rnd = Math.random) {
-  let red = 0;
-  let blue = 0;
-  for (const t of cheer.values()) t === 'red' ? red++ : blue++;
-  if (red !== blue) return red < blue ? 'red' : 'blue';
-  return rnd() < 0.5 ? 'red' : 'blue';
-}
-
-export const CHEERS = ['힘내!', '가자!', '할 수 있어!', '골 넣자!', '막아라!', '최고야!', '파이팅!', '한 골만!'];

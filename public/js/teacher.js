@@ -128,9 +128,6 @@ function onMessage(msg) {
     case 's':
       if (inMatch) view.push(msg);
       break;
-    case 'cheer':
-      if (inMatch) view.cheer(msg);
-      break;
     case 'paused':
       paused = msg.on;
       $('pause').textContent = paused ? '▶ 이어 하기' : '⏸ 일시정지';
